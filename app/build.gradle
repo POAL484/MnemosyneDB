@@ -7,7 +7,7 @@ repositories {
 }
 
 dependencies {
-    implementation group: 'io.netty', name: 'netty-all', version: '4.1.139.Final'
+    implementation 'io.netty:netty-all:4.2.21.Final'
     implementation 'com.google.code.gson:gson:2.14.0'
     implementation 'ch.qos.logback:logback-classic:1.5.18'
 
@@ -17,7 +17,7 @@ dependencies {
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.0'
     implementation 'org.xerial.snappy:snappy-java:1.1.10.12'
 
-    testImplementation libs.junit.jupiter
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.12.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     testCompileOnly 'org.projectlombok:lombok:1.18.48'

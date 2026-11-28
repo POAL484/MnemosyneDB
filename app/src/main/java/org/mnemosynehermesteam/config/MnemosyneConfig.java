@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Map;
 import java.util.Properties;
 
 @Slf4j 
@@ -17,7 +18,7 @@ public class MnemosyneConfig {
   private final Properties props;
 
   public MnemosyneConfig() {
-    this(loadFromResources());
+    this(updateFromEnvirement(loadFromResources()));
   }
 
   public MnemosyneConfig(Properties props) {
@@ -37,6 +38,22 @@ public class MnemosyneConfig {
       throw new RuntimeException("Не удалось прочитать " + FILE_NAME, e);
     }
     log.debug("Successfully loaded props from resources");
+    return props;
+  }
+
+  private static Properties updateFromEnvirement(Properties props) {
+    log.debug("Starting to read envirement vars");
+    Map<String, String> ENV_VARS = Map.of(
+      "CACHE_ALGORITHM", "cache.algorithm",
+      "DISK_ENABLE", "storage.disk.enabled",
+      "DISK_COMPRESSION_ALGORITHM", "storage.compression.algorithm"
+    );
+    for ( String envVarName : ENV_VARS.keySet() ) {
+      String envVal = System.getenv(envVarName);
+      if ( envVal != null && envVal != "" ) {
+        props.setProperty(ENV_VARS.get(envVarName), envVal);
+      }
+    }
     return props;
   }
 
