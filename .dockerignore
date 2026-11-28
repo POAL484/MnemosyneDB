@@ -11,7 +11,7 @@ out/
 .vscode/
 .idea/
 
-#JAVA_HOME set script
+# JAVA_HOME set script
 env.ps1
 
 # Local user data
@@ -19,3 +19,6 @@ userdata.jsonl
 
 # Dockerfile
 Dockerfile
+
+# To make sure user will set up this by envirement
+/app/src/main/resources/mnemosyne.properties
