@@ -1,0 +1,21 @@
+# Gradle Cache
+.gradle/
+
+# Build Files
+build
+app/bin/
+out/
+*.class
+
+# IDE files
+.vscode/
+.idea/
+
+#JAVA_HOME set script
+env.ps1
+
+# Local user data
+userdata.jsonl
+
+# Dockerfile
+Dockerfile

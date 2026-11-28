@@ -88,7 +88,3 @@ jobs:
           sleep 10
           python integrety-test.py
           kill `jobs -l | grep -Eo '[[:digit:]]{2,}'`
-
-
-
-
