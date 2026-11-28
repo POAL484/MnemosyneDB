@@ -18,7 +18,7 @@ dependencies {
     implementation 'org.xerial.snappy:snappy-java:1.1.10.12'
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.12.1'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:5.12.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     testCompileOnly 'org.projectlombok:lombok:1.18.48'
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.48'
