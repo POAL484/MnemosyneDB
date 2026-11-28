@@ -4,34 +4,78 @@ NoSQL key-value база данных на Java. Смотрите также htt
 
 > Мнемосина — это древнегреческая богиня памяти и языка, титанида, дочь Урана и Геи
 
-# Запуск в Development режиме
+# Запуск через докер
+
+Образ доступен по `ghcr.io/poal484/mnemosynedb:latest`
+
+- Экспоузит порт `5445`
+- Хранит данные, сохраненные на диске, в `/app/data`
+- Переменные окружения для настройки:
+
+| Ключ | Описание | Поддерживаемые значения | По умолч. |
+| :- | - | - | - |
+| `CACHE_ALGORITHM` | Алгоритм для кэша в оперативной памяти | `LRU` `LFU` `TLRU` | `LRU` |
+| `DISK_ENABLE` | Сохранять и загружать ли кэш на диск | `false` `true` | `false` |
+| `DISK_COMPRESSION_ALGORITHM` | Алгортм сжатия для сохранения на диск | `NONE` `SNAPPY` `GZIP` `LZ4` | `NONE` |
+
+Пример `compose.yml` файла:
+```yaml
+services:
+  mnemosyne:
+    image: ghcr.io/poal484/mnemosynedb:latest
+    container_name: mnemosynedb
+    restart: unless-stopped
+    ports:
+      - "5445:5445"
+    environment:
+      - CACHE_ALGORITHM=LRU
+      - DISK_ENABLE=true
+      - DISK_COMPRESSION_ALGORITHM=GZIP
+    volumes:
+      - mnemosyne_db_data:/app/data
+
+volumes:
+  mnemosyne_db_data:
+```
+
+> При выключении хранения данных на диске, docker volume можно не создавать
+
+# Разработка
+
+### Запуск в Development режиме
 
 ```sh
 ./gradlew run
 ```
 
-# Тесты
+### Тесты
 
 ```sh
 ./gradlew test
 ```
 
-# Сборка
+### Сборка
 
 ```sh
 ./gradlew distZip distTar
 ```
 Собранные `zip` и `tar` архивы будут находиться `app/build/distributions/`
 
-# Настройка
+### Докер контейнер
 
-В папке `resources` - `mnemosyne.properties`
+Докер контейнер собирается через CI/CD при мерже в `main`
+
+### `properties` файл
+
+Для разработки вместо переменных окружений для настройки используйте файл `main/resources/mnemosyne.properties`
 
 | Ключ | Описание | Поддерживаемые значения | По умолч. |
 | :- | - | - | - |
 | `cache.algorithm` | Алгоритм для кэша в оперативной памяти | `LRU` `LFU` `TLRU` | `LRU` |
 | `storage.disk.enabled` | Сохранять и загружать ли кэш на диск | `false` `true` | `false` |
 | `storage.compression.algorithm` | Алгортм сжатия для сохранения на диск | `NONE` `SNAPPY` `GZIP` `LZ4` | `NONE` |
+
+> Переменные окружения имеют приоретет над properties файлом
 
 # Поддерживаемые типы хранения
 

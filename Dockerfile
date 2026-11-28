@@ -14,8 +14,8 @@ FROM alpine/java:17-jre
 
 COPY --from=builder /home/gradle/app/app/build/install/MnemosyneDB /app
 
-WORKDIR /app
+WORKDIR /app/data
 
 EXPOSE 5445
 
-ENTRYPOINT [ "bin/MnemosyneDB" ]
+ENTRYPOINT [ "/app/bin/MnemosyneDB" ]
