@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Map;
 import java.util.Properties;
 
 @Slf4j 
@@ -14,15 +15,35 @@ public class MnemosyneConfig {
 
   private static final String FILE_NAME = "mnemosyne.properties";
 
+  private final Map<String, String> env;
   private final Properties props;
 
   public MnemosyneConfig() {
-    this(loadFromResources());
+    this(loadFromResources(), System.getenv());
   }
 
   public MnemosyneConfig(Properties props) {
+    this(props, System.getenv());
+  }
+
+  public MnemosyneConfig(Properties props, Map<String, String> env) {
     this.props = props;
-    log.info("Loaded props: {}", props.toString());
+    this.env = Map.copyOf(env);
+    log.info("Loaded props: {}", props);
+  }
+
+  private String getProperty(
+          String envName,
+          String propertyName,
+          String defaultValue
+  ) {
+    String envValue = env.get(envName);
+
+    if (envValue != null && !envValue.isBlank()) {
+      return envValue.trim();
+    }
+
+    return props.getProperty(propertyName, defaultValue).trim();
   }
 
   private static Properties loadFromResources() {
@@ -41,22 +62,42 @@ public class MnemosyneConfig {
   }
 
   public CacheAlgorithm getAlgorithm() {
-    String value = props.getProperty("cache.algorithm", "LRU");
-    return CacheAlgorithm.valueOf(value.trim().toUpperCase());
+    String value = getProperty(
+            "CACHE_ALGORITHM",
+            "cache.algorithm",
+            "LRU"
+    );
+
+    return CacheAlgorithm.valueOf(value.toUpperCase());
   }
 
   public boolean isDiskStorageEnabled() {
-    String value = props.getProperty("storage.disk.enabled", "false");
-    return Boolean.parseBoolean(value.trim());
+    String value = getProperty(
+            "STORAGE_DISK_ENABLED",
+            "storage.disk.enabled",
+            "false"
+    );
+
+    return Boolean.parseBoolean(value);
   }
 
   public CompressionAlgorithm getCompressionAlgorithm() {
-    String value = props.getProperty("storage.compression.algorithm", "NONE");
-    return CompressionAlgorithm.valueOf(value.trim().toUpperCase());
+    String value = getProperty(
+            "STORAGE_COMPRESSION_ALGORITHM",
+            "storage.compression.algorithm",
+            "NONE"
+    );
+
+    return CompressionAlgorithm.valueOf(value.toUpperCase());
   }
 
-  public int getCapacity(){
-    String value = props.getProperty("capacity", "100");
-    return Integer.parseInt(value.trim());
+  public int getCapacity() {
+    String value = getProperty(
+            "CACHE_CAPACITY",
+            "capacity",
+            "100"
+    );
+
+    return Integer.parseInt(value);
   }
 }
