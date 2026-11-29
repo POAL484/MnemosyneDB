@@ -76,8 +76,12 @@ public class Core {
         if (ttl == null || ttl.isZero() || ttl.isNegative()) {
             throw new IllegalArgumentException("TTL must be positive");
         }
+
         memory.save(key, cacheDTO, ttl);
-        disk.save(new FullKey(cacheDTO.userId(), key), cacheDTO, ttl);
+
+        if (diskEnabled) {
+            disk.save(new FullKey(cacheDTO.userId(), key), cacheDTO, ttl);
+        }
     }
 
     public CacheDTO deleteCache(String key) {
