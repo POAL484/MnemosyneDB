@@ -83,4 +83,21 @@ class MnemosyneConfigTest {
     testLog.partPassed();
     testLog.testPassed();
   }
+
+  @Test
+  void shouldUseDefaultCapacity() {
+    MnemosyneConfig config = new MnemosyneConfig(new Properties());
+
+    assertEquals(100, config.getCapacity());
+  }
+
+  @Test
+  void shouldReadCapacityFromProperties() {
+    Properties props = new Properties();
+    props.setProperty("capacity", " 2 ");
+
+    MnemosyneConfig config = new MnemosyneConfig(props);
+
+    assertEquals(2, config.getCapacity());
+  }
 }

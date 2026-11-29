@@ -25,7 +25,10 @@ public class Core {
 
     public Core(){
         MnemosyneConfig config = new MnemosyneConfig();
-        this.memory = new InMemoryStorage(config.getAlgorithm());
+        this.memory = new InMemoryStorage(
+                config.getAlgorithm(),
+                config.getCapacity()
+        );
         this.diskEnabled = config.isDiskStorageEnabled();
         if (diskEnabled){
             this.disk = new DiskStorage();

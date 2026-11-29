@@ -54,4 +54,9 @@ public class MnemosyneConfig {
     String value = props.getProperty("storage.compression.algorithm", "NONE");
     return CompressionAlgorithm.valueOf(value.trim().toUpperCase());
   }
+
+  public int getCapacity(){
+    String value = props.getProperty("capacity", "100");
+    return Integer.parseInt(value.trim());
+  }
 }
